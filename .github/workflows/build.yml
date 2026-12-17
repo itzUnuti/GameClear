@@ -24,7 +24,8 @@ jobs:
           $env:GAMECLEAR_DATA = "$env:RUNNER_TEMP\shots-data"
           $p = Start-Process ./artifacts/GameClear-portable-win-x64.exe -ArgumentList '--screenshots', "$pwd\screenshots" -PassThru
           if (-not $p.WaitForExit(90000)) { Stop-Process -Id $p.Id; throw 'screenshot run timed out' }
-          if (-not (Test-Path screenshots/dashboard.png)) { throw 'no screenshot produced' }
+          if (Test-Path "$env:GAMECLEAR_DATA\crash.log") { Get-Content "$env:GAMECLEAR_DATA\crash.log"; throw 'the application crashed' }
+          if (-not (Test-Path screenshots/dashboard-fr.png)) { throw 'screenshots are incomplete' }
       - name: Benchmark
         shell: pwsh
         run: |

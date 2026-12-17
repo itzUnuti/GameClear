@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using GameClear.Infrastructure;
 
 namespace GameClear.Desktop;
 
@@ -20,6 +21,9 @@ public partial class App : Application
     protected override async void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        // Kept on this computer only; nothing is ever sent anywhere.
+        DispatcherUnhandledException += (_, args) => Log(args.Exception);
+        AppDomain.CurrentDomain.UnhandledException += (_, args) => Log(args.ExceptionObject as Exception);
         var screenshots = e.Args is ["--screenshots", var folder] ? folder : null;
 
         mutex = new Mutex(true, @"Local\GameClear.Instance", out var first);
@@ -46,6 +50,16 @@ public partial class App : Application
         await model.RefreshAsync();
 
         if (screenshots is not null) await CaptureAsync(screenshots);
+    }
+
+    static void Log(Exception? error)
+    {
+        try
+        {
+            Directory.CreateDirectory(AppPaths.Data);
+            File.WriteAllText(Path.Combine(AppPaths.Data, "crash.log"), $"{DateTimeOffset.Now:O}\n{error}");
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
     }
 
     void ShowMain()

@@ -58,7 +58,7 @@
                 <Image Grid.Column="1" Source="{Binding Icon}" Width="22" Height="22" HorizontalAlignment="Left"/>
                 <StackPanel Grid.Column="2" VerticalAlignment="Center">
                     <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
-                    <TextBlock Text="{Binding Publisher}" Style="{StaticResource Muted}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Text="{Binding Publisher}" Style="{StaticResource Hint}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
                 </StackPanel>
                 <TextBlock Grid.Column="3" Text="{Binding CpuText}" VerticalAlignment="Center" HorizontalAlignment="Right"/>
                 <TextBlock Grid.Column="4" Text="{Binding RamText}" VerticalAlignment="Center" HorizontalAlignment="Right"/>
@@ -68,7 +68,7 @@
                         CommandParameter="{Binding}"/>
             </Grid>
         </DataTemplate>
-        <Style x:Key="StatLabel" TargetType="TextBlock" BasedOn="{StaticResource Muted}">
+        <Style x:Key="StatLabel" TargetType="TextBlock" BasedOn="{StaticResource Hint}">
             <Setter Property="TextWrapping" Value="Wrap"/>
         </Style>
         <Style x:Key="Stat" TargetType="TextBlock">
@@ -113,7 +113,7 @@
                              Content="{Binding [History], Source={x:Static local:Loc.Instance}}" Command="{Binding NavigateCommand}" CommandParameter="History"/>
                 <RadioButton x:Name="NavSettings" Style="{StaticResource Nav}" Tag="M1,4 H15 M5,2 V6 M1,12 H15 M11,10 V14"
                              Content="{Binding [Settings], Source={x:Static local:Loc.Instance}}" Command="{Binding NavigateCommand}" CommandParameter="Settings"/>
-                <TextBlock Style="{StaticResource Muted}" Margin="12,24,0,0" Visibility="{Binding Paused, Converter={StaticResource Visible}}"
+                <TextBlock Style="{StaticResource Hint}" Margin="12,24,0,0" Visibility="{Binding Paused, Converter={StaticResource Visible}}"
                            Text="{Binding [Paused], Source={x:Static local:Loc.Instance}}"/>
             </StackPanel>
         </Border>
@@ -130,35 +130,35 @@
                     <TextBlock Style="{StaticResource Title}" Margin="0" Text="{Binding [Dashboard], Source={x:Static local:Loc.Instance}}"/>
                 </DockPanel>
                 <UniformGrid Grid.Row="1" Columns="4" Margin="-5,0,-5,12">
-                    <Border Style="{StaticResource Card}" Margin="5">
+                    <Border Style="{StaticResource Panel}" Margin="5">
                         <StackPanel>
                             <TextBlock Style="{StaticResource StatLabel}" Text="{Binding [Ram], Source={x:Static local:Loc.Instance}}"/>
                             <TextBlock Style="{StaticResource Stat}" Text="{Binding RamText}"/>
-                            <TextBlock Style="{StaticResource Muted}" Text="{Binding RamDetail}"/>
+                            <TextBlock Style="{StaticResource Hint}" Text="{Binding RamDetail}"/>
                             <ProgressBar Style="{StaticResource Line}" Value="{Binding RamPercent, Mode=OneWay}"/>
                         </StackPanel>
                     </Border>
-                    <Border Style="{StaticResource Card}" Margin="5">
+                    <Border Style="{StaticResource Panel}" Margin="5">
                         <StackPanel>
                             <TextBlock Style="{StaticResource StatLabel}" Text="{Binding [Cpu], Source={x:Static local:Loc.Instance}}"/>
                             <TextBlock Style="{StaticResource Stat}" Text="{Binding CpuText}"/>
                             <ProgressBar Style="{StaticResource Line}" Value="{Binding CpuPercent, Mode=OneWay}"/>
                         </StackPanel>
                     </Border>
-                    <Border Style="{StaticResource Card}" Margin="5">
+                    <Border Style="{StaticResource Panel}" Margin="5">
                         <StackPanel>
                             <TextBlock Style="{StaticResource StatLabel}" Text="{Binding [ToClose], Source={x:Static local:Loc.Instance}}"/>
                             <TextBlock Style="{StaticResource Stat}" Text="{Binding TargetCount}"/>
                         </StackPanel>
                     </Border>
-                    <Border Style="{StaticResource Card}" Margin="5">
+                    <Border Style="{StaticResource Panel}" Margin="5">
                         <StackPanel>
                             <TextBlock Style="{StaticResource StatLabel}" Text="{Binding [Footprint], Source={x:Static local:Loc.Instance}}"/>
                             <TextBlock Style="{StaticResource Stat}" Text="{Binding TargetFootprint}"/>
                         </StackPanel>
                     </Border>
                 </UniformGrid>
-                <Border Grid.Row="2" Style="{StaticResource Card}" Padding="6">
+                <Border Grid.Row="2" Style="{StaticResource Panel}" Padding="6">
                     <ListBox ItemsSource="{Binding Apps}" ItemTemplate="{StaticResource Row}" SelectedItem="{Binding SelectedApp}"/>
                 </Border>
                 <DockPanel Grid.Row="3" Margin="0,14,0,0">
@@ -166,7 +166,7 @@
                             Content="{Binding [Clean], Source={x:Static local:Loc.Instance}}"/>
                     <Button DockPanel.Dock="Right" Margin="0,0,10,0" Command="{Binding RestoreCommand}"
                             Content="{Binding [Restore], Source={x:Static local:Loc.Instance}}"/>
-                    <TextBlock Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="0,0,16,0"
+                    <TextBlock Style="{StaticResource Hint}" VerticalAlignment="Center" Margin="0,0,16,0"
                                Text="{Binding [KeepHint], Source={x:Static local:Loc.Instance}}"/>
                 </DockPanel>
             </Grid>
@@ -180,7 +180,7 @@
                     <Grid Width="200" Margin="0,0,8,8">
                         <TextBox x:Name="SearchBox" Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}"
                                  ToolTip="{Binding [Search], Source={x:Static local:Loc.Instance}}"/>
-                        <TextBlock IsHitTestVisible="False" Margin="12,0" VerticalAlignment="Center" Style="{StaticResource Muted}"
+                        <TextBlock IsHitTestVisible="False" Margin="12,0" VerticalAlignment="Center" Style="{StaticResource Hint}"
                                    Text="{Binding [Search], Source={x:Static local:Loc.Instance}}"
                                    x:Name="SearchHint"/>
                     </Grid>
@@ -193,10 +193,10 @@
                     <CheckBox Margin="0,0,0,8" VerticalAlignment="Center" IsChecked="{Binding OnlyCleanup}"
                               Content="{Binding [OnlyCleanup], Source={x:Static local:Loc.Instance}}"/>
                 </WrapPanel>
-                <Border Grid.Row="2" Style="{StaticResource Card}" Padding="6">
+                <Border Grid.Row="2" Style="{StaticResource Panel}" Padding="6">
                     <ListBox ItemsSource="{Binding Apps}" ItemTemplate="{StaticResource Row}" SelectedItem="{Binding SelectedApp}"/>
                 </Border>
-                <Border Grid.Row="2" Grid.Column="1" Style="{StaticResource Card}" Margin="12,0,0,0">
+                <Border Grid.Row="2" Grid.Column="1" Style="{StaticResource Panel}" Margin="12,0,0,0">
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
                         <StackPanel DataContext="{Binding SelectedApp}">
                             <StackPanel.Style>
@@ -210,14 +210,14 @@
                             </StackPanel.Style>
                             <Image Source="{Binding Icon}" Width="32" Height="32" HorizontalAlignment="Left"/>
                             <TextBlock Text="{Binding Name}" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,8,0,10"/>
-                            <TextBlock Style="{StaticResource Muted}" Text="{Binding [Publisher], Source={x:Static local:Loc.Instance}}"/>
+                            <TextBlock Style="{StaticResource Hint}" Text="{Binding [Publisher], Source={x:Static local:Loc.Instance}}"/>
                             <TextBlock Text="{Binding Publisher}" TextWrapping="Wrap" Margin="0,0,0,8"/>
-                            <TextBlock Style="{StaticResource Muted}" Text="{Binding [Processes], Source={x:Static local:Loc.Instance}}"/>
+                            <TextBlock Style="{StaticResource Hint}" Text="{Binding [Processes], Source={x:Static local:Loc.Instance}}"/>
                             <TextBlock Text="{Binding ProcessCount}" Margin="0,0,0,8"/>
-                            <TextBlock Style="{StaticResource Muted}" Text="{Binding [Status], Source={x:Static local:Loc.Instance}}"/>
+                            <TextBlock Style="{StaticResource Hint}" Text="{Binding [Status], Source={x:Static local:Loc.Instance}}"/>
                             <TextBlock Text="{Binding [Running], Source={x:Static local:Loc.Instance}}"/>
                             <TextBlock Text="{Binding ProtectionText}" TextWrapping="Wrap" Margin="0,0,0,8"/>
-                            <TextBlock Style="{StaticResource Muted}" Text="{Binding [Path], Source={x:Static local:Loc.Instance}}"/>
+                            <TextBlock Style="{StaticResource Hint}" Text="{Binding [Path], Source={x:Static local:Loc.Instance}}"/>
                             <TextBox Text="{Binding Path, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" FontSize="12" Margin="0,2,0,12"/>
                             <Button Content="{Binding [ForceClose], Source={x:Static local:Loc.Instance}}" Foreground="{DynamicResource Error}"
                                     Command="{Binding DataContext.ForceCloseCommand, RelativeSource={RelativeSource AncestorType=Window}}"/>
@@ -230,7 +230,7 @@
             <Grid x:Name="Profiles" Style="{StaticResource Page}">
                 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                 <TextBlock Style="{StaticResource Title}" Text="{Binding [Profiles], Source={x:Static local:Loc.Instance}}"/>
-                <Border Grid.Row="1" Style="{StaticResource Card}" Padding="6">
+                <Border Grid.Row="1" Style="{StaticResource Panel}" Padding="6">
                     <ListBox ItemsSource="{Binding ProfileList}" SelectedItem="{Binding CurrentProfile}" DisplayMemberPath="Name"/>
                 </Border>
                 <WrapPanel Grid.Row="2" Margin="0,14,0,0">
@@ -247,16 +247,16 @@
             <Grid x:Name="History" Style="{StaticResource Page}">
                 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                 <TextBlock Style="{StaticResource Title}" Text="{Binding [History], Source={x:Static local:Loc.Instance}}"/>
-                <Border Grid.Row="1" Style="{StaticResource Card}" Padding="6">
+                <Border Grid.Row="1" Style="{StaticResource Panel}" Padding="6">
                     <Grid>
-                        <TextBlock Style="{StaticResource Muted}" Margin="12" Visibility="{Binding HistoryEmpty, Converter={StaticResource Visible}}"
+                        <TextBlock Style="{StaticResource Hint}" Margin="12" Visibility="{Binding HistoryEmpty, Converter={StaticResource Visible}}"
                                    Text="{Binding [NoHistory], Source={x:Static local:Loc.Instance}}"/>
                         <ListBox x:Name="HistoryList" ItemsSource="{Binding Reports}">
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
                                     <StackPanel>
                                         <TextBlock Text="{Binding Time, StringFormat={}{0:g}}" FontWeight="SemiBold"/>
-                                        <TextBlock Text="{Binding Profile}" Style="{StaticResource Muted}"/>
+                                        <TextBlock Text="{Binding Profile}" Style="{StaticResource Hint}"/>
                                         <ItemsControl ItemsSource="{Binding Results}">
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate><TextBlock Text="{Binding Name}" FontSize="12"/></DataTemplate>
