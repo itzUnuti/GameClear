@@ -12,7 +12,12 @@ using Microsoft.Win32;
 
 namespace GameClear.Desktop;
 
-public sealed record Choice(string Key, string Label);
+/// <summary>A dropdown entry. Its label changes in place, so the selection survives a language switch.</summary>
+public sealed class Choice(string key, string? fixedLabel = null) : Observable
+{
+    public string Key { get; } = key;
+    public string Label => fixedLabel ?? Loc.T(Key);
+}
 public sealed record HistoryItem(DateTimeOffset Time, string Profile, string Details);
 
 public sealed class MainViewModel : Observable
@@ -109,8 +114,7 @@ public sealed class MainViewModel : Observable
     public bool ShowProtected { get => showProtected; set { if (Set(ref showProtected, value)) Apps.Refresh(); } }
     public bool OnlyCleanup { get => onlyCleanup; set { if (Set(ref onlyCleanup, value)) Apps.Refresh(); } }
     public string Sort { get => sort; set { if (value is not null && Set(ref sort, value)) ApplySort(); } }
-    public IReadOnlyList<Choice> SortChoices => Choices("SortRam", "SortCpu", "SortName");
-    static List<Choice> Choices(params string[] keys) => keys.Select(k => new Choice(k, Loc.T(k))).ToList();
+    public IReadOnlyList<Choice> SortChoices { get; } = [new("SortRam"), new("SortCpu"), new("SortName")];
 
     bool Matches(object item)
     {
@@ -454,7 +458,7 @@ public sealed class MainViewModel : Observable
     public string RestoreKeyGesture { get => Settings.RestoreKey.Gesture; set => Change(s => s.RestoreKey.Gesture = value.Trim()); }
 
     public IReadOnlyList<Choice> Languages { get; } = [new("en", "English"), new("fr", "Français"), new("es", "Español")];
-    public IReadOnlyList<Choice> Themes => Choices("dark", "light");
+    public IReadOnlyList<Choice> Themes { get; } = [new("dark"), new("light")];
 
     public string Language
     {
@@ -465,6 +469,7 @@ public sealed class MainViewModel : Observable
             Loc.Instance.Use(value);
             Change(s => s.Language = value);
             Relocalize();
+            Raise();
         }
     }
 
@@ -478,12 +483,7 @@ public sealed class MainViewModel : Observable
     {
         foreach (var row in Rows) row.Relocalize();
         LoadHistory();
-        var keep = sort;
-        Raise(nameof(SortChoices));
-        Raise(nameof(Themes));
-        sort = keep;
-        Raise(nameof(Sort));
-        Raise(nameof(Theme));
+        foreach (var choice in SortChoices.Concat(Themes)) choice.Raise(nameof(Choice.Label));
     }
 
     void Reset()
