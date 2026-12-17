@@ -15,7 +15,7 @@
                     <ControlTemplate TargetType="RadioButton">
                         <Border x:Name="Root" Background="Transparent" CornerRadius="8" Padding="12,9">
                             <StackPanel Orientation="Horizontal">
-                                <Path Data="{TemplateBinding Tag}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.6"
+                                <Path Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.6"
                                       Stroke="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}" Margin="0,0,12,0"/>
                                 <ContentPresenter VerticalAlignment="Center"/>
                             </StackPanel>
