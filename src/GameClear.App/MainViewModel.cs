@@ -453,7 +453,7 @@ public sealed class MainViewModel : Observable
     public string CleanKeyGesture { get => Settings.CleanKey.Gesture; set => Change(s => s.CleanKey.Gesture = value.Trim()); }
     public string RestoreKeyGesture { get => Settings.RestoreKey.Gesture; set => Change(s => s.RestoreKey.Gesture = value.Trim()); }
 
-    public IReadOnlyList<Choice> Languages { get; } = [new("en", "English"), new("fr", "Français")];
+    public IReadOnlyList<Choice> Languages { get; } = [new("en", "English"), new("fr", "Français"), new("es", "Español")];
     public IReadOnlyList<Choice> Themes => Choices("dark", "light");
 
     public string Language

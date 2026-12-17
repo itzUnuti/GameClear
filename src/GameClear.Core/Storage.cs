@@ -32,7 +32,7 @@ public sealed class AppSettings
     {
         RefreshSeconds = Math.Clamp(RefreshSeconds, 1, 30);
         HistoryDays = Math.Clamp(HistoryDays, 1, 365);
-        if (Language is not ("en" or "fr")) Language = "en";
+        if (Language is not ("en" or "fr" or "es")) Language = "en";
         if (Theme is not ("dark" or "light")) Theme = "dark";
         OpenKey ??= new() { Gesture = "Ctrl+Alt+G" };
         CleanKey ??= new() { Gesture = "Ctrl+Alt+C" };

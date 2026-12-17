@@ -176,6 +176,8 @@ public partial class App : Application
             await Shot(page.ToLowerInvariant(), page);
         model.Language = "fr";
         await Shot("dashboard-fr", "Dashboard");
+        model.Language = "es";
+        await Shot("settings-es", "Settings");
         Exit_();
     }
 

@@ -18,7 +18,7 @@ It closes applications and reports what Windows measured before and after.
 - Graceful close only; a report of what closed, what did not and why
 - Restore session: relaunches the programs that were closed
 - Tray icon, global shortcuts, optional start with Windows, single instance
-- English and French, dark and light themes
+- English, French and Spanish, dark and light themes
 - No telemetry, no network code, no third-party packages
 
 | Applications | Settings |

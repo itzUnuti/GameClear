@@ -312,6 +312,11 @@ public class StorageTests
     [Test] public void LanguagesAreComplete()
     {
         Check.Equal(Strings.English.Count, Strings.French.Count);
+        Check.Equal(Strings.English.Count, Strings.Spanish.Count);
+        foreach (var (key, text) in Strings.English)
+            foreach (var other in new[] { Strings.French[key], Strings.Spanish[key] })
+                Check.Equal(text.Contains("{0}"), other.Contains("{0}"));
+        Check.Equal("Limpiar", Strings.Get("es", "Clean"));
         foreach (var name in Enum.GetNames<ProtectionReason>().Concat(Enum.GetNames<CleanupDetail>()))
             Check.True(Strings.English.ContainsKey(name), name);
     }
