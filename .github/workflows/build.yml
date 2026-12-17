@@ -26,6 +26,20 @@ jobs:
           if (-not $p.WaitForExit(90000)) { Stop-Process -Id $p.Id; throw 'screenshot run timed out' }
           if (Test-Path "$env:GAMECLEAR_DATA\crash.log") { Get-Content "$env:GAMECLEAR_DATA\crash.log"; throw 'the application crashed' }
           if (-not (Test-Path screenshots/dashboard-fr.png)) { throw 'screenshots are incomplete' }
+      - name: Single instance
+        shell: pwsh
+        run: |
+          $env:GAMECLEAR_DATA = "$env:RUNNER_TEMP\instance-data"
+          $exe = './artifacts/GameClear-framework-dependent-win-x64.exe'
+          $first = Start-Process $exe -ArgumentList '--minimized' -PassThru
+          Start-Sleep 8
+          $second = Start-Process $exe -PassThru
+          $exited = $second.WaitForExit(15000)
+          Start-Sleep 2
+          $alive = -not $first.HasExited
+          Stop-Process -Id $first.Id, $second.Id -ErrorAction SilentlyContinue
+          if (-not ($exited -and $alive)) { throw "single instance failed: second exited=$exited first alive=$alive" }
+          if (Test-Path "$env:GAMECLEAR_DATA\crash.log") { Get-Content "$env:GAMECLEAR_DATA\crash.log"; throw 'the application crashed' }
       - name: Benchmark
         shell: pwsh
         run: |
