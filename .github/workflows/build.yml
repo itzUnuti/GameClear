@@ -1,0 +1,42 @@
+name: build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Build and test
+        run: ./build.ps1
+      - name: Publish
+        run: ./publish.ps1
+      - name: Screenshots
+        shell: pwsh
+        run: |
+          $env:GAMECLEAR_DATA = "$env:RUNNER_TEMP\shots-data"
+          $p = Start-Process ./artifacts/GameClear-portable-win-x64.exe -ArgumentList '--screenshots', "$pwd\screenshots" -PassThru
+          if (-not $p.WaitForExit(90000)) { Stop-Process -Id $p.Id; throw 'screenshot run timed out' }
+          if (-not (Test-Path screenshots/dashboard.png)) { throw 'no screenshot produced' }
+      - name: Benchmark
+        shell: pwsh
+        run: |
+          ./scripts/benchmark.ps1 -Exe ./artifacts/GameClear-portable-win-x64.exe -Out benchmark-portable.md
+          ./scripts/benchmark.ps1 -Exe ./artifacts/GameClear-framework-dependent-win-x64.exe -Out benchmark-framework.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GameClear-win-x64
+          path: artifacts/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            screenshots/
+            benchmark-*.md
