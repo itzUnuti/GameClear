@@ -257,11 +257,7 @@
                                     <StackPanel>
                                         <TextBlock Text="{Binding Time, StringFormat={}{0:g}}" FontWeight="SemiBold"/>
                                         <TextBlock Text="{Binding Profile}" Style="{StaticResource Hint}"/>
-                                        <ItemsControl ItemsSource="{Binding Results}">
-                                            <ItemsControl.ItemTemplate>
-                                                <DataTemplate><TextBlock Text="{Binding Name}" FontSize="12"/></DataTemplate>
-                                            </ItemsControl.ItemTemplate>
-                                        </ItemsControl>
+                                        <TextBlock Text="{Binding Details}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0"/>
                                     </StackPanel>
                                 </DataTemplate>
                             </ListBox.ItemTemplate>

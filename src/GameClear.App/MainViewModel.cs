@@ -13,7 +13,7 @@ using Microsoft.Win32;
 namespace GameClear.Desktop;
 
 public sealed record Choice(string Key, string Label);
-public sealed record ReportLine(string Name, string Detail);
+public sealed record HistoryItem(DateTimeOffset Time, string Profile, string Details);
 
 public sealed class MainViewModel : Observable
 {
@@ -38,7 +38,7 @@ public sealed class MainViewModel : Observable
     public ObservableCollection<Profile> ProfileList { get; } = [];
     public ObservableCollection<AppRow> Rows { get; } = [];
     public ListCollectionView Apps { get; }
-    public ObservableCollection<CleanupReport> Reports { get; } = [];
+    public ObservableCollection<HistoryItem> Reports { get; } = [];
     public IDialogs Dialogs { get; set; } = null!;
     /// <summary>Raised after settings change so that theme, tray and shortcuts can follow.</summary>
     public event Action? SettingsChanged;
@@ -173,7 +173,7 @@ public sealed class MainViewModel : Observable
     {
         timer.Stop();
         if (paused || shutdown.IsCancellationRequested) return;
-        timer.Interval = TimeSpan.FromSeconds(visible ? Settings.RefreshSeconds : 30);
+        timer.Interval = TimeSpan.FromSeconds(visible ? Settings.RefreshSeconds : 120);
         timer.Start();
     }
 
@@ -421,7 +421,7 @@ public sealed class MainViewModel : Observable
     void LoadHistory()
     {
         Reports.Clear();
-        foreach (var r in history.Load(Settings.HistoryDays)) Reports.Add(r);
+        foreach (var r in history.Load(Settings.HistoryDays)) Reports.Add(new HistoryItem(r.Time, r.Profile, Describe(r)));
         Raise(nameof(HistoryEmpty));
     }
 
@@ -477,6 +477,7 @@ public sealed class MainViewModel : Observable
     void Relocalize()
     {
         foreach (var row in Rows) row.Relocalize();
+        LoadHistory();
         var keep = sort;
         Raise(nameof(SortChoices));
         Raise(nameof(Themes));

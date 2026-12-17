@@ -1,0 +1,30 @@
+name: screenshots
+# Manual: renders each page of the real application and commits the images used by the README.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Capture
+        shell: pwsh
+        run: |
+          dotnet publish src/GameClear.App -c Release -o "$env:RUNNER_TEMP\app"
+          $env:GAMECLEAR_DATA = "$env:RUNNER_TEMP\shots-data"
+          $p = Start-Process "$env:RUNNER_TEMP\app\GameClear.exe" -ArgumentList '--screenshots', "$pwd\assets\screenshots" -PassThru
+          if (-not $p.WaitForExit(90000)) { Stop-Process -Id $p.Id; throw 'timed out' }
+          if (-not (Test-Path assets/screenshots/dashboard-fr.png)) { Get-Content "$env:GAMECLEAR_DATA\crash.log"; throw 'screenshots are incomplete' }
+      - name: Commit
+        run: |
+          git config user.name itzUnuti
+          git config user.email 145878346+itzUnuti@users.noreply.github.com
+          git add assets/screenshots
+          git diff --cached --quiet || git commit -m "Update screenshots"
+          git push

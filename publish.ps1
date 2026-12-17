@@ -13,7 +13,7 @@ function Publish($name, [string[]]$extra) {
     Remove-Item $dir -Recurse -Force
 }
 
-Publish 'portable-win-x64' @('--self-contained', 'true', '-p:IncludeNativeLibrariesForSelfExtract=true', '-p:EnableCompressionInSingleFile=true')
+Publish 'portable-win-x64' @('--self-contained', 'true', '-p:IncludeNativeLibrariesForSelfExtract=true')
 Publish 'framework-dependent-win-x64' @('--self-contained', 'false')
 
 Get-ChildItem $out -Filter *.exe | ForEach-Object {
