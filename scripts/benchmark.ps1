@@ -1,10 +1,10 @@
 # Measures startup, memory and idle CPU of a published executable, using a throw-away data folder.
-param([Parameter(Mandatory)][string]$Exe, [string]$Out = 'benchmark.md', [int]$Seconds = 60)
+param([Parameter(Mandatory)][string]$Exe, [string]$Out = 'benchmark.md', [int]$Seconds = 60, [int]$TraySeconds = 360)
 $ErrorActionPreference = 'Stop'
 $env:GAMECLEAR_DATA = Join-Path ([IO.Path]::GetTempPath()) ("gc-bench-" + [guid]::NewGuid())
 $Exe = (Resolve-Path $Exe).Path
 
-function Sample($p) {
+function Sample($p, [int]$Seconds) {
     Start-Sleep 15
     $p.Refresh(); $cpu = $p.TotalProcessorTime
     Start-Sleep $Seconds
@@ -26,8 +26,8 @@ $starts = 1..5 | ForEach-Object {
     $ms
 }
 
-$p = Start-Process $Exe -PassThru; $open = Sample $p; Stop-Process -Id $p.Id; $p.WaitForExit()
-$p = Start-Process $Exe -ArgumentList '--minimized' -PassThru; $hidden = Sample $p; Stop-Process -Id $p.Id; $p.WaitForExit()
+$p = Start-Process $Exe -PassThru; $open = Sample $p $Seconds; Stop-Process -Id $p.Id; $p.WaitForExit()
+$p = Start-Process $Exe -ArgumentList '--minimized' -PassThru; $hidden = Sample $p $TraySeconds; Stop-Process -Id $p.Id; $p.WaitForExit()
 
 $os = (Get-CimInstance Win32_OperatingSystem).Caption
 @"
@@ -36,7 +36,7 @@ Machine: $os, $([Environment]::ProcessorCount) logical processors, $((Get-Proces
 
 | Measure | Window open | Tray only |
 |---|---|---|
-| CPU, average over $Seconds s | $($open.Cpu) | $($hidden.Cpu) |
+| CPU, average (open: $Seconds s, tray: $TraySeconds s) | $($open.Cpu) | $($hidden.Cpu) |
 | Private working set | $($open.Private) | $($hidden.Private) |
 | Total working set | $($open.Working) | $($hidden.Working) |
 
